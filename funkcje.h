@@ -3,20 +3,29 @@
 
 class Funkcja{
 public:
-    Funkcja();
+    Funkcja(){};
     double Integrate();
     void DFT(int n);
     virtual double Calculate(double xs) const=0;
     virtual Funkcja* Clone() const=0 ;
-    ~Funkcja();
+    virtual ~Funkcja(){};
 };
 
+class Iloczyn:public Funkcja{
+    Funkcja* f1;
+    Funkcja* f2;
+public:
+    Iloczyn(const Funkcja& f1s, const Funkcja& f2s);
+    double Calculate(double xs) const;
+    Funkcja* Clone() const;
+    ~Iloczyn();
+};
 
 class Sinus:public Funkcja{
     double n;
 public:
     Sinus(double ns);
-    double Calculate(double ns) const;
+    double Calculate(double xs) const;
     Sinus* Clone() const;
 };
 
@@ -24,7 +33,7 @@ class Cosinus:public Funkcja{
     double n;
 public:
     Cosinus(double ns);
-    double Calculate(double ns) const;
+    double Calculate(double xs) const;
     Cosinus* Clone() const;
 };
 
