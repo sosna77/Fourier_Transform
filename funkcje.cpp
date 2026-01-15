@@ -2,7 +2,7 @@
 #include <math.h>
 #include <iostream>
 
-double Funkcja::Integrate(){
+double Funkcja::Integrate() const {
     int N = 1000;
     double integr = 0;
     for (int i=0; i<N-1; i++){
@@ -20,7 +20,7 @@ Iloczyn::Iloczyn(const Iloczyn& other){
     f2 = other.f2;
 }
 
-void Funkcja::DFT(int n){
+void Funkcja::DFT(int n) const {
     double A;
     double B;
 

@@ -5,8 +5,8 @@ class Iloczyn;
 class Funkcja{
 public:
     Funkcja(){};
-    double Integrate();
-    void DFT(int n);
+    double Integrate() const;
+    void DFT(int n) const;
     Iloczyn operator*(const Funkcja& b) const;
     virtual double Calculate(double xs) const=0;
     virtual Funkcja* Clone() const=0 ;
