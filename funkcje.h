@@ -1,11 +1,13 @@
 #ifndef _CPP_LAB_12_FUNKCJA_
 #define _CPP_LAB_12_FUNKCJA_
 
+class Iloczyn;
 class Funkcja{
 public:
     Funkcja(){};
     double Integrate();
     void DFT(int n);
+    Iloczyn operator*(const Funkcja& b) const;
     virtual double Calculate(double xs) const=0;
     virtual Funkcja* Clone() const=0 ;
     virtual ~Funkcja(){};
@@ -16,6 +18,7 @@ class Iloczyn:public Funkcja{
     Funkcja* f2;
 public:
     Iloczyn(const Funkcja& f1s, const Funkcja& f2s);
+    Iloczyn(const Iloczyn& other);
     double Calculate(double xs) const;
     Funkcja* Clone() const;
     ~Iloczyn();

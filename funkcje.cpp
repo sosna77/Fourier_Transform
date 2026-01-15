@@ -11,11 +11,20 @@ double Funkcja::Integrate(){
     return integr/N;
 }
 
+Iloczyn Funkcja::operator*(const Funkcja& b) const{
+    return Iloczyn(*this, b);
+}
+
+Iloczyn::Iloczyn(const Iloczyn& other){
+    f1 = other.f1;
+    f2 = other.f2;
+}
+
 void Funkcja::DFT(int n){
     double A;
     double B;
 
-    std::cout << "n An Bn\n";
+    // std::cout << "n An Bn\n";
 
     for (int i=0; i<n; i++){
         if (i==0){
@@ -23,8 +32,8 @@ void Funkcja::DFT(int n){
             B = this->Integrate();
         }
         else{
-            A = 2 * Iloczyn(*this, Sinus(i)).Integrate();
-            B = 2 * Iloczyn(*this, Cosinus(i)).Integrate();
+            A = 2 * (*this * Sinus(i)).Integrate();
+            B = 2 * (*this * Cosinus(i)).Integrate();
         }
 
         printf("%i %.3f %3f\n", i, A, B);
